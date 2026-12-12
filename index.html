@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Conformations + X, an ICML workshop on learning the dynamics of biomolecular function.">
+<title>Conformations + X · ICML Workshop</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6ef;--ink:#232326;--muted:#53534e;--line:#c7c5b9;--accent:#593675;--tint:#ece6f2;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"Courier New",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.62 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.24em}
+a:hover{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--paper);padding:.5rem 1rem;z-index:2}
+.skip:focus{top:.5rem}
+.wrap{width:min(1160px,calc(100% - 80px));margin-inline:auto}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:74px;border-bottom:1px solid var(--line)}
+.brand{font:italic bold 1.35rem var(--serif);text-decoration:none;white-space:nowrap}
+.brand span,.hero h1 em{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:.65rem 1.55rem;font-size:.87rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,5.2vw,5rem);align-items:center;padding-block:clamp(3rem,7vw,6.75rem)}
+.kicker,.type,figcaption,thead{font: .75rem/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.kicker{color:var(--accent);margin:0 0 1.25rem}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+.hero h1{font-size:clamp(3.2rem,7.1vw,7rem);line-height:.91;letter-spacing:-.073em}
+.hero h1 em{display:block;font-weight:400;margin-top:.08em}
+.subtitle{font:clamp(1.35rem,2.8vw,2.15rem)/1.16 var(--serif);max-width:23ch;margin-top:1.5rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.75rem 1.4rem;align-items:center;margin-top:2rem;font-size:.89rem}
+.button{padding:.63rem 1rem;background:var(--accent);color:white;text-decoration:none}
+.button:hover{background:#43265d;color:white}
+figure{margin:0;min-width:0}
+canvas{display:block;width:100%;height:auto;background:#e7e3ef;border:1px solid #b8a9c7}
+figcaption{display:flex;justify-content:space-between;gap:.5rem;padding:.65rem 0 0;color:var(--muted);font-size:.66rem}
+.section{display:grid;grid-template-columns:minmax(0,.32fr) minmax(0,.68fr);gap:clamp(1.1rem,4vw,4rem);padding-block:clamp(2.6rem,6vw,5.1rem);border-top:1px solid var(--line);scroll-margin-top:1.5rem}
+h2{font-size:clamp(2.15rem,4.2vw,3.6rem);letter-spacing:-.048em;line-height:1.05}
+h3{font-size:1.39rem;line-height:1.19}
+.content{min-width:0}
+.content>p+p{margin-top:1rem}
+.lede{font:1.4rem/1.45 var(--serif)}
+.topics{list-style:none;margin:1.65rem 0 0;padding:0}
+.topics li{border-top:1px solid var(--line);padding:.68rem 0;display:grid;grid-template-columns:minmax(9rem,.38fr) minmax(0,.62fr);gap:.8rem;color:var(--muted);font-size:.93rem}
+.topics strong{color:var(--ink);font-weight:600}
+.speakers{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 1.7rem}
+details{border-top:1px solid var(--line);padding:.72rem 0 0}
+summary{list-style:none;cursor:pointer;position:relative;padding-right:1.05rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;top:-.14rem;right:.02rem;color:var(--accent)}
+details[open] summary::after{content:"−"}
+summary strong{display:block;font:1.33rem/1.2 var(--serif)}
+summary span,.affiliation{display:block;color:var(--muted);font-size:.85rem;margin-top:.25rem}
+details p{font-size:.91rem;margin-top:.65rem}
+.program-head{margin-bottom:.9rem}
+.program{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem}
+.program th,.program td{padding:.64rem .6rem .64rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.program th{font-weight:500;width:61%}
+.program thead th{color:var(--accent);border-top:1px solid var(--line)}
+.program td{color:var(--muted)}
+.program th span{display:block;font-size:.84rem;color:var(--muted);font-weight:400}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin:1.2rem 0}
+.track{background:var(--tint);border-top:2px solid var(--accent);padding:1rem}
+.track p{font-size:.91rem;margin-top:.55rem}
+.track .type{color:var(--accent)}
+.organizers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.83rem 1.6rem}
+.organizers li{border-top:1px solid var(--line);padding-top:.62rem}
+.organizers strong{font:1.25rem var(--serif)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:1.3rem;font-size:.85rem;color:var(--muted)}
+@media(max-width:790px){.wrap{width:calc(100% - 44px)}.hero{gap:1.5rem}.hero h1{font-size:clamp(3rem,7.3vw,5.1rem)}.section{grid-template-columns:1fr;gap:1.1rem}}
+@media(max-width:600px){header .wrap{align-items:flex-start;flex-direction:column;justify-content:center;gap:.5rem;padding-block:.95rem}nav{gap:.3rem 1rem}.hero{grid-template-columns:1fr;padding-block:2.6rem 2rem}.hero h1{font-size:clamp(3.05rem,10.8vw,5rem)}.hero figure{margin-top:.5rem}.speakers,.tracks{grid-template-columns:1fr}.topics li{grid-template-columns:1fr;gap:.1rem}.program th{width:56%}}
+@media(max-width:350px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:2.55rem}.organizers{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Conformations plus X, home">Conformations <span>+ X</span></a>
+    <nav aria-label="Workshop">
+      <a href="#about">About</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#program">Program</a>
+      <a href="#submissions">Submissions</a>
+      <a href="#organizers">Organizers</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="kicker">ICML Workshop</p>
+      <h1 id="title">Conformations <em>+ X</em></h1>
+      <p class="subtitle">Learning the dynamics of biomolecular function</p>
+      <div class="actions">
+        <a class="button" href="#program">View program ↓</a>
+        <a href="#submissions">Call for papers</a>
+      </div>
+    </div>
+    <figure>
+      <canvas id="landscape" width="720" height="610" role="img" aria-label="Illustrated conformational landscape with three energy basins and a path connecting them"></canvas>
+      <figcaption><span>Conformational landscape</span><span>Illustration</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="about">
+    <h2>About</h2>
+    <div class="content">
+      <p class="lede">How does molecular motion shape biological function? Conformations + X brings together machine learning researchers, experimental structural biologists, and biophysicists to study the many shapes biomolecules can take and how they move between them.</p>
+      <p>The <strong>X</strong> is the biological question an ensemble can help answer. When does a transient binding pocket become accessible? How can a mutation change function by shifting the populations of existing states? The workshop connects these questions to the models, measurements, and benchmarks needed to answer them.</p>
+      <ul class="topics" aria-label="Workshop topics">
+        <li><strong>Learning dynamics</strong><span>Predicting relevant states, populations, and transitions.</span></li>
+        <li><strong>Dynamics and function</strong><span>Determining when ensemble information improves sequence-to-function predictions.</span></li>
+        <li><strong>Conformational design</strong><span>Modeling multiple states and constraints on molecular motion.</span></li>
+        <li><strong>Data and evaluation</strong><span>Combining observations and simulations for training and validation.</span></li>
+        <li><strong>Interatomic potentials</strong><span>Learning models for simulations of protein motion.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="speakers">
+    <h2>Invited speakers</h2>
+    <div class="content speakers">
+      <details><summary><strong>Frank Noé</strong><span>Microsoft Research · Freie Universität Berlin</span></summary><p>Develops machine learning methods for the molecular sciences, including methods for many-body sampling in statistical mechanics.</p></details>
+      <details><summary><strong>Hannah Wayment-Steele</strong><span>University of Wisconsin–Madison</span></summary><p>Combines deep learning and NMR relaxation dispersion to study how protein dynamics relate to evolution.</p></details>
+      <details><summary><strong>Naomi Latorraca</strong><span>Columbia University</span></summary><p>Combines molecular simulation and biophysical measurements to study how membrane proteins are regulated.</p></details>
+      <details><summary><strong>Wah Chiu</strong><span>Stanford University · SLAC</span></summary><p>Develops cryo-electron microscopy methods to characterize the structures of molecular machines.</p></details>
+      <details><summary><strong>Gabriel Rocklin</strong><span>Northwestern University</span></summary><p>Develops high-throughput experiments and computational models to study protein biophysics.</p></details>
+      <details><summary><strong>Stephanie Wankowicz</strong><span>Astera Institute</span></summary><p>Develops approaches to infer conformational ensembles from X-ray crystallography and cryo-EM data.</p></details>
+    </div>
+  </section>
+
+  <section class="section" id="program">
+    <h2>Program</h2>
+    <div class="content">
+      <p class="program-head">Tentative session order</p>
+      <table class="program" aria-label="Tentative workshop program">
+        <thead><tr><th scope="col">Session</th><th scope="col">Participants</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Welcome</th><td>Workshop organizers</td></tr>
+          <tr><th scope="row">Machine Learning Model Development and Evaluation<span>Invited talks and panel</span></th><td>Frank Noé and Hannah Wayment-Steele</td></tr>
+          <tr><th scope="row">Break</th><td></td></tr>
+          <tr><th scope="row">Experimental Data<span>Capabilities and opportunities · Invited talks and panel</span></th><td>Naomi Latorraca and Wah Chiu</td></tr>
+          <tr><th scope="row">Lightning Pitches<span>Pitch a biological problem</span></th><td>Invited participants and selected submissions</td></tr>
+          <tr><th scope="row">Lunch</th><td></td></tr>
+          <tr><th scope="row">Contributed Talks and Panel<span>Three oral presentations</span></th><td>Selected authors</td></tr>
+          <tr><th scope="row">Poster Session</th><td>Selected authors</td></tr>
+          <tr><th scope="row">Defining and Connecting Ensembles<span>Small groups compare what their approaches to ensembles capture and how those approaches might fit together.</span></th><td>All attendees</td></tr>
+          <tr><th scope="row">Bridging Models, Experiments, and Biological Function<span>Invited talks and panel</span></th><td>Gabriel Rocklin and Stephanie Wankowicz</td></tr>
+          <tr><th scope="row">Wrap-up</th><td>Workshop organizers</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem">The workshop is designed for in-person participation. We plan to share accepted regular papers and posters online, along with slides and recordings where speakers grant permission.</p>
+    </div>
+  </section>
+
+  <section class="section" id="submissions">
+    <h2>Call for papers</h2>
+    <div class="content">
+      <p>Submission dates and the OpenReview link are forthcoming. The workshop is non-archival and uses double-blind review.</p>
+      <div class="tracks">
+        <article class="track">
+          <h3>Regular Papers</h3>
+          <p class="type">6–8 pages, excluding references</p>
+          <p>Submissions are considered for contributed talks and posters. Accepted full papers and their posters will be made publicly available.</p>
+        </article>
+        <article class="track">
+          <h3>Tiny Papers</h3>
+          <p class="type">3–4 pages, excluding references</p>
+          <p>Submit a focused study, a preliminary result, or a <strong>Pitch a biological problem</strong> entry describing an open question that better conformational predictions could help answer. Tiny Papers are considered for posters, and selected pitches will be presented in the lightning round. Titles and abstracts will be made public.</p>
+        </article>
+      </div>
+      <p>Planned awards include Best Paper, Distinguished Paper, Best Tiny Paper, and Best Lightning Pitch.</p>
+      <p>The workshop welcomes first-time authors and contributors from underrepresented groups across computational and experimental research.</p>
+    </div>
+  </section>
+
+  <section class="section" id="organizers">
+    <h2>Organizers</h2>
+    <div class="content">
+      <ul class="organizers">
+        <li><strong>Ishan Gaur</strong><span class="affiliation">UC Berkeley</span></li>
+        <li><strong>Jessica Karaguesian</strong><span class="affiliation">Stanford University</span></li>
+        <li><strong>Minji Lee</strong><span class="affiliation">Columbia University</span></li>
+        <li><strong>Daniel Richman</strong><span class="affiliation">Stanford University</span></li>
+        <li><strong>Mohammed AlQuraishi</strong><span class="affiliation">Columbia University</span></li>
+        <li><strong>Ron Dror</strong><span class="affiliation">Stanford University</span></li>
+        <li><strong>Jennifer Listgarten</strong><span class="affiliation">UC Berkeley</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><span>Conformations + X · ICML Workshop</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<script>
+// Draw a schematic energy surface from three Gaussian wells. The contour
+// lines are computed at a fixed set of levels using marching triangles.
+const canvas = document.getElementById("landscape");
+const ctx = canvas.getContext("2d");
+const {width, height} = canvas;
+const wells = [
+  {x:190,y:231,sx:126,sy:100,angle:-.65,depth:1.31},
+  {x:471,y:171,sx:122,sy:85,angle:.43,depth:1.43},
+  {x:482,y:435,sx:103,sy:116,angle:-.55,depth:1.58}
+];
+function energy(x, y) {
+  let value = .19 * Math.sin((x + y * .75) / 130) + .13 * Math.cos(y / 120);
+  for (const well of wells) {
+    const dx = x - well.x;
+    const dy = y - well.y;
+    const parallel = dx * Math.cos(well.angle) + dy * Math.sin(well.angle);
+    const across = dy * Math.cos(well.angle) - dx * Math.sin(well.angle);
+    value -= well.depth * Math.exp(-.5 * ((parallel / well.sx)**2 + (across / well.sy)**2));
+  }
+  return value;
+}
+
+const image = ctx.createImageData(width, height);
+for (let y = 0; y < height; y++) {
+  for (let x = 0; x < width; x++) {
+    const index = (x + y * width) * 4;
+    const depth = Math.max(0, Math.min(1, (.12 - energy(x, y)) / 1.72));
+    const grain = ((x * 1317 ^ y * 7297 ^ x * y * 17) & 15) / 3 - 2.5;
+    image.data[index] = 243 - 111 * depth + grain;
+    image.data[index + 1] = 237 - 135 * depth + grain;
+    image.data[index + 2] = 235 - 59 * depth + grain;
+    image.data[index + 3] = 255;
+  }
+}
+ctx.putImageData(image, 0, 0);
+
+function triangleContour(vertices, level) {
+  const crossings = [];
+  for (let edge = 0; edge < 3; edge++) {
+    const [x1,y1,z1] = vertices[edge];
+    const [x2,y2,z2] = vertices[(edge + 1) % 3];
+    if ((z1 < level) === (z2 < level)) continue;
+    const fraction = (level - z1) / (z2 - z1);
+    crossings.push([x1 + fraction * (x2 - x1), y1 + fraction * (y2 - y1)]);
+  }
+  if (crossings.length === 2) {
+    ctx.moveTo(...crossings[0]);
+    ctx.lineTo(...crossings[1]);
+  }
+}
+
+const grid = [];
+const step = 6;
+for (let y = 0; y <= height + step; y += step) {
+  const row = [];
+  for (let x = 0; x <= width + step; x += step) row.push([x, y, energy(x, y)]);
+  grid.push(row);
+}
+for (let level = -1.66; level < .2; level += .068) {
+  ctx.beginPath();
+  ctx.strokeStyle = level < -.65 ? "rgba(255,250,240,.47)" : "rgba(64,43,92,.39)";
+  ctx.lineWidth = 1;
+  for (let row = 0; row < grid.length - 1; row++) {
+    for (let col = 0; col < grid[row].length - 1; col++) {
+      const a = grid[row][col], b = grid[row][col + 1];
+      const c = grid[row + 1][col], d = grid[row + 1][col + 1];
+      triangleContour([a,b,c], level);
+      triangleContour([b,d,c], level);
+    }
+  }
+  ctx.stroke();
+}
+
+ctx.strokeStyle = "#fff8ec";
+ctx.lineWidth = 2;
+ctx.setLineDash([4,7]);
+ctx.beginPath();
+ctx.moveTo(190,231);
+ctx.bezierCurveTo(285,281,350,169,471,171);
+ctx.bezierCurveTo(542,219,369,291,482,435);
+ctx.stroke();
+ctx.setLineDash([]);
+for (const [index, {x, y}] of wells.entries()) {
+  ctx.beginPath();
+  ctx.arc(x, y, 5, 0, Math.PI * 2);
+  ctx.fillStyle = "#fff8ec";
+  ctx.fill();
+  ctx.font = "18px monospace";
+  ctx.fillText(String.fromCharCode(65 + index), x + 12, y - 10);
+}
+</script>
+</body>
+</html>
