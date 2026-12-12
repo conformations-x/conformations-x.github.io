@@ -45,15 +45,7 @@ h3{font-size:1.39rem;line-height:1.19}
 .topics{list-style:none;margin:1.65rem 0 0;padding:0}
 .topics li{border-top:1px solid var(--line);padding:.68rem 0;display:grid;grid-template-columns:minmax(9rem,.38fr) minmax(0,.62fr);gap:.8rem;color:var(--muted);font-size:.93rem}
 .topics strong{color:var(--ink);font-weight:600}
-.speakers{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 1.7rem}
-details{border-top:1px solid var(--line);padding:.72rem 0 0}
-summary{list-style:none;cursor:pointer;position:relative;padding-right:1.05rem}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;top:-.14rem;right:.02rem;color:var(--accent)}
-details[open] summary::after{content:"−"}
-summary strong{display:block;font:1.33rem/1.2 var(--serif)}
-summary span,.affiliation{display:block;color:var(--muted);font-size:.85rem;margin-top:.25rem}
-details p{font-size:.91rem;margin-top:.65rem}
+.affiliation{display:block;color:var(--muted);font-size:.85rem;margin-top:.25rem}
 .program-head{margin-bottom:.9rem}
 .program{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem}
 .program th,.program td{padding:.64rem .6rem .64rem 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -70,7 +62,7 @@ details p{font-size:.91rem;margin-top:.65rem}
 .organizers strong{font:1.25rem var(--serif)}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:1.3rem;font-size:.85rem;color:var(--muted)}
 @media(max-width:790px){.wrap{width:calc(100% - 44px)}.hero{gap:1.5rem}.hero h1{font-size:clamp(3rem,7.3vw,5.1rem)}.section{grid-template-columns:1fr;gap:1.1rem}}
-@media(max-width:600px){header .wrap{align-items:flex-start;flex-direction:column;justify-content:center;gap:.5rem;padding-block:.95rem}nav{gap:.3rem 1rem}.hero{grid-template-columns:1fr;padding-block:2.6rem 2rem}.hero h1{font-size:clamp(3.05rem,10.8vw,5rem)}.hero figure{margin-top:.5rem}.speakers,.tracks{grid-template-columns:1fr}.topics li{grid-template-columns:1fr;gap:.1rem}.program th{width:56%}}
+@media(max-width:600px){header .wrap{align-items:flex-start;flex-direction:column;justify-content:center;gap:.5rem;padding-block:.95rem}nav{gap:.3rem 1rem}.hero{grid-template-columns:1fr;padding-block:2.6rem 2rem}.hero h1{font-size:clamp(3.05rem,10.8vw,5rem)}.hero figure{margin-top:.5rem}.tracks{grid-template-columns:1fr}.topics li{grid-template-columns:1fr;gap:.1rem}.program th{width:56%}}
 @media(max-width:350px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:2.55rem}.organizers{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -123,14 +115,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   <section class="section" id="speakers">
     <h2>Invited speakers</h2>
-    <div class="content speakers">
-      <details><summary><strong>Frank Noé</strong><span>Microsoft Research · Freie Universität Berlin</span></summary><p>Develops machine learning methods for the molecular sciences, including methods for many-body sampling in statistical mechanics.</p></details>
-      <details><summary><strong>Hannah Wayment-Steele</strong><span>University of Wisconsin–Madison</span></summary><p>Combines deep learning and NMR relaxation dispersion to study how protein dynamics relate to evolution.</p></details>
-      <details><summary><strong>Naomi Latorraca</strong><span>Columbia University</span></summary><p>Combines molecular simulation and biophysical measurements to study how membrane proteins are regulated.</p></details>
-      <details><summary><strong>Wah Chiu</strong><span>Stanford University · SLAC</span></summary><p>Develops cryo-electron microscopy methods to characterize the structures of molecular machines.</p></details>
-      <details><summary><strong>Gabriel Rocklin</strong><span>Northwestern University</span></summary><p>Develops high-throughput experiments and computational models to study protein biophysics.</p></details>
-      <details><summary><strong>Stephanie Wankowicz</strong><span>Astera Institute</span></summary><p>Develops approaches to infer conformational ensembles from X-ray crystallography and cryo-EM data.</p></details>
-    </div>
+    <div class="content"><p>TBA</p></div>
   </section>
 
   <section class="section" id="program">
@@ -141,15 +126,15 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         <thead><tr><th scope="col">Session</th><th scope="col">Participants</th></tr></thead>
         <tbody>
           <tr><th scope="row">Welcome</th><td>Workshop organizers</td></tr>
-          <tr><th scope="row">Machine Learning Model Development and Evaluation<span>Invited talks and panel</span></th><td>Frank Noé and Hannah Wayment-Steele</td></tr>
+          <tr><th scope="row">Machine Learning Model Development and Evaluation<span>Invited talks and panel</span></th><td>TBA</td></tr>
           <tr><th scope="row">Break</th><td></td></tr>
-          <tr><th scope="row">Experimental Data<span>Capabilities and opportunities · Invited talks and panel</span></th><td>Naomi Latorraca and Wah Chiu</td></tr>
+          <tr><th scope="row">Experimental Data<span>Capabilities and opportunities · Invited talks and panel</span></th><td>TBA</td></tr>
           <tr><th scope="row">Lightning Pitches<span>Pitch a biological problem</span></th><td>Invited participants and selected submissions</td></tr>
           <tr><th scope="row">Lunch</th><td></td></tr>
           <tr><th scope="row">Contributed Talks and Panel<span>Three oral presentations</span></th><td>Selected authors</td></tr>
           <tr><th scope="row">Poster Session</th><td>Selected authors</td></tr>
           <tr><th scope="row">Defining and Connecting Ensembles<span>Small groups compare what their approaches to ensembles capture and how those approaches might fit together.</span></th><td>All attendees</td></tr>
-          <tr><th scope="row">Bridging Models, Experiments, and Biological Function<span>Invited talks and panel</span></th><td>Gabriel Rocklin and Stephanie Wankowicz</td></tr>
+          <tr><th scope="row">Bridging Models, Experiments, and Biological Function<span>Invited talks and panel</span></th><td>TBA</td></tr>
           <tr><th scope="row">Wrap-up</th><td>Workshop organizers</td></tr>
         </tbody>
       </table>
@@ -173,7 +158,6 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
           <p>Submit a focused study, a preliminary result, or a <strong>Pitch a biological problem</strong> entry describing an open question that better conformational predictions could help answer. Tiny Papers are considered for posters, and selected pitches will be presented in the lightning round. Titles and abstracts will be made public.</p>
         </article>
       </div>
-      <p>Planned awards include Best Paper, Distinguished Paper, Best Tiny Paper, and Best Lightning Pitch.</p>
       <p>The workshop welcomes first-time authors and contributors from underrepresented groups across computational and experimental research.</p>
     </div>
   </section>
