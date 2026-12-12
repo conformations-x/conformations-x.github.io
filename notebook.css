@@ -1,0 +1,59 @@
+/* Both views share the workshop content. */
+.hinge-animation, .notebook .classic-figure { display: none; }
+
+.notebook {
+  --paper: #fcf9f4;
+  --ink: #312639;
+  --muted: #655a69;
+  --accent: #684384;
+  --tint: #f0e9f5;
+  --line: #d9d0d9;
+}
+.notebook .brand { color: var(--ink); }
+.notebook .conference {
+  font: 600 clamp(1.12rem, 2vw, 1.55rem)/1.3 var(--mono);
+  letter-spacing: -.045em;
+}
+.notebook .hero h1 { letter-spacing: -.065em; }
+.notebook .hero h1 em {
+  display: table;
+  margin-block: .1em .17em;
+  padding-right: .16em;
+  background: linear-gradient(transparent 82%, #e6d7f0 82%, #e6d7f0 95%, transparent 95%);
+  transform: rotate(-3deg);
+}
+.notebook .button {
+  border-radius: .65rem;
+  box-shadow: 0 3px 0 #442a58;
+}
+.notebook .track { border-radius: .75rem; }
+.notebook .person-heading img { outline: 3px solid var(--tint); outline-offset: 2px; }
+.notebook .hinge-animation {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.hinge-animation:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+#hinge { border: 0; background: transparent; }
+
+.section-art {
+  display: block;
+  width: min(100%, 15rem);
+  margin: .85rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.section-art canvas { border: 0; background: transparent; }
+.section-art:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 790px) {
+  .illustrated-heading { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .section-art { width: clamp(5.4rem, 23vw, 9rem); margin: 0; flex: none; }
+}

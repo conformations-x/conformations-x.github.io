@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Conformations + X, an ICLR workshop on learning the dynamics of biomolecular function.">
-<title>Conformations + X · ICLR Workshop</title>
+<meta name="description" content="Conformations + X, an ICLR 2027 workshop on learning the dynamics of biomolecular function. April 29 or 30, 2027 in San Francisco.">
+<title>Conformations + X · ICLR 2027 Workshop · April 29 or 30, 2027 in San Francisco</title>
 <style>
 :root{color-scheme:light;--paper:#f8f6ef;--ink:#232326;--muted:#53534e;--line:#c7c5b9;--accent:#593675;--tint:#ece6f2;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"Courier New",monospace}
 *{box-sizing:border-box}
@@ -23,13 +23,14 @@ nav{display:flex;flex-wrap:wrap;gap:.65rem 1.55rem;font-size:.87rem}
 nav a{text-decoration:none}
 nav a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,5.2vw,5rem);align-items:center;padding-block:clamp(3rem,7vw,6.75rem)}
-.kicker,.type,thead{font: .75rem/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase}
-.kicker{color:var(--accent);margin:0 0 1.25rem}
+.type,thead{font: .75rem/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.conference{font:600 clamp(1.3rem,2.7vw,2.2rem)/1.2 system-ui,sans-serif;color:var(--accent);margin-bottom:1.1rem}
+.event-date{font-weight:600;font-size:clamp(1rem,1.65vw,1.25rem);margin-top:1.5rem}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--serif);font-weight:400}
 .hero h1{font-size:clamp(3.2rem,7.1vw,7rem);line-height:.91;letter-spacing:-.073em}
 .hero h1 em{display:block;font-weight:400;margin-top:.08em}
-.subtitle{font:clamp(1.35rem,2.8vw,2.15rem)/1.16 var(--serif);max-width:23ch;margin-top:1.5rem}
+.subtitle{font:clamp(1.35rem,2.8vw,2.15rem)/1.16 var(--serif);max-width:23ch;margin-top:.65rem}
 .hero .actions{display:flex;flex-wrap:wrap;gap:.75rem 1.4rem;align-items:center;margin-top:2rem;font-size:.89rem}
 .button{padding:.63rem 1rem;background:var(--accent);color:white;text-decoration:none}
 .button:hover{background:#43265d;color:white}
@@ -56,15 +57,32 @@ h3{font-size:1.39rem;line-height:1.19}
 .track{background:var(--tint);border-top:2px solid var(--accent);padding:1rem}
 .track p{font-size:.91rem;margin-top:.55rem}
 .track .type{color:var(--accent)}
-.organizers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.83rem 1.6rem}
-.organizers li{border-top:1px solid var(--line);padding-top:.62rem}
-.organizers strong{font:1.25rem var(--serif)}
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+.person{border-top:1px solid var(--line);padding-top:1rem;min-width:0}
+.person-heading{display:flex;align-items:center;gap:1rem;min-height:5.5rem}
+.person-heading img{width:clamp(4.25rem,7vw,5.5rem);height:auto;aspect-ratio:1;border-radius:50%;flex:none}
+.person details{margin-top:.7rem;font-size:.95rem}
+.person summary{width:fit-content;cursor:pointer;color:var(--accent);font-weight:600;padding:.25rem 0}
+.person details p{margin:.5rem 0;line-height:1.65}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lineup-status{color:var(--accent);font:1.15rem var(--serif);margin-top:.65rem}
+.dates{margin:.6rem 0 1.3rem}
+.dates div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.dates dd{margin:0;font-weight:600}
+.faq-item + .faq-item{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.faq-item p{margin-top:.5rem}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:1.3rem;font-size:.85rem;color:var(--muted)}
 @media(max-width:790px){.wrap{width:calc(100% - 44px)}.hero{gap:1.5rem}.hero h1{font-size:clamp(3rem,7.3vw,5.1rem)}.section{grid-template-columns:1fr;gap:1.1rem}}
-@media(max-width:600px){header .wrap{align-items:flex-start;flex-direction:column;justify-content:center;gap:.5rem;padding-block:.95rem}nav{gap:.3rem 1rem}.hero{grid-template-columns:1fr;padding-block:2.6rem 2rem}.hero h1{font-size:clamp(3.05rem,10.8vw,5rem)}.hero figure{margin-top:.5rem}.tracks{grid-template-columns:1fr}.topics li{grid-template-columns:1fr;gap:.1rem}.program th{width:56%}}
-@media(max-width:350px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:2.55rem}.organizers{grid-template-columns:1fr}}
+@media(max-width:600px){header .wrap{align-items:flex-start;flex-direction:column;justify-content:center;gap:.5rem;padding-block:.95rem}nav{gap:.3rem 1rem}.hero{grid-template-columns:1fr;padding-block:2.6rem 2rem}.hero h1{font-size:clamp(3.05rem,10.8vw,5rem)}.hero figure{margin-top:.5rem}.people,.tracks{grid-template-columns:1fr}.topics li{grid-template-columns:1fr;gap:.1rem}.program th{width:56%}}
+@media(max-width:350px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:2.55rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="notebook.css">
+<script>
+if (new URLSearchParams(location.search).get("view") !== "classic") {
+  document.documentElement.classList.add("notebook");
+}
+</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -77,21 +95,27 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <a href="#program">Program</a>
       <a href="#submissions">Submissions</a>
       <a href="#organizers">Organizers</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
 <main class="wrap" id="main">
   <section class="hero" aria-labelledby="title">
     <div>
-      <p class="kicker">ICLR Workshop</p>
+      <p class="conference">ICLR 2027 Workshop</p>
       <h1 id="title">Conformations <em>+ X</em></h1>
+      <p class="event-date">April 29 or 30, 2027 in San Francisco</p>
       <p class="subtitle">Learning the dynamics of biomolecular function</p>
       <div class="actions">
         <a class="button" href="#program">View program ↓</a>
         <a href="#submissions">Call for papers</a>
       </div>
     </div>
-    <figure>
+    <button class="hinge-animation" id="hinge-toggle" type="button" aria-label="Pause animation of a protein hinge opening and closing">
+      <canvas id="hinge" width="1000" height="610" aria-hidden="true"></canvas>
+    </button>
+    <figure class="classic-figure">
       <canvas id="landscape" width="720" height="610" role="img" aria-label="Illustrated conformational landscape with three energy basins and a path connecting them"></canvas>
     </figure>
   </section>
@@ -112,8 +136,81 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   </section>
 
   <section class="section" id="speakers">
-    <h2>Invited speakers</h2>
-    <div class="content"><p>To Be Announced</p></div>
+    <div><h2>Invited speakers</h2><p class="lineup-status">Tentative lineup</p></div>
+    <div class="content">
+      <ul class="people">
+        <li class="person" id="frank-noe">
+          <div class="person-heading">
+            <img src="images/people/frank-noe.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Frank Noé</h3><p class="affiliation">Microsoft Research · Freie Universität Berlin</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Frank Noé</span></summary>
+            <p>Frank Noé has a PhD from the University of Heidelberg in Computer Science and Biophysics. For 10 years, he has been a professor of AI for Science at Freie Universität Berlin, and since 2022, he has been leading the Microsoft Research AI for Science lab in Berlin. He is an ISI highly cited fellow, a fellow of the European Laboratory for Learning and Intelligent Systems (ELLIS), and a fellow of the American Physical Society (APS). Frank’s research focuses on the development of AI methods to advance the molecular sciences, in particular addressing fundamental challenges such as the electronic structure problem in quantum chemistry and the many-body sampling problem in statistical mechanics.</p>
+          </details>
+        </li>
+        <li class="person" id="hannah-wayment-steele">
+          <div class="person-heading">
+            <img src="images/people/hannah-wayment-steele.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Hannah Wayment-Steele</h3><p class="affiliation">University of Wisconsin–Madison</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Hannah Wayment-Steele</span></summary>
+            <p>Hannah Wayment-Steele is an Assistant Professor of Biochemistry at the University of Wisconsin–Madison, where her lab combines data-centric deep learning and NMR relaxation dispersion to discover relationships between dynamics and evolution, and to make experimental measurements of dynamics more accessible and interpretable. She has been at the leading edge of exploring dynamics in deep learning models for proteins, including AF-Cluster and Dyna-1. She completed her Ph.D. at Stanford with Vijay Pande and Rhiju Das, then was a Jane Coffin Childs postdoctoral fellow with Dorothee Kern and a visiting researcher at Google Brain with Lucy Colwell.</p>
+          </details>
+        </li>
+        <li class="person" id="naomi-latorraca">
+          <div class="person-heading">
+            <img src="images/people/naomi-latorraca.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Naomi Latorraca</h3><p class="affiliation">Columbia University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Naomi Latorraca</span></summary>
+            <p>Naomi Latorraca, PhD, is an assistant professor in the Department of Biochemistry and Molecular Biophysics at Columbia University. She received a PhD at Stanford University. At Stanford University, Dr. Latorraca used long timescale all-atom molecular dynamics simulations to determine mechanisms underlying the function and regulation of G protein-coupled receptors (GPCRs) and transporters. As a Miller Fellow at UC Berkeley, she developed frameworks for integrating experimental and computational measurements of GPCR activation. Her ongoing work seeks to combine biophysical and computational methods to dissect mechanisms of membrane protein allosteric regulation, providing new strategies for the design of novel therapeutics to target a wide variety of diseases.</p>
+          </details>
+        </li>
+        <li class="person" id="wah-chiu">
+          <div class="person-heading">
+            <img src="images/people/wah-chiu.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Wah Chiu</h3><p class="affiliation">Stanford University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Wah Chiu</span></summary>
+            <p>Wah Chiu received his BA in Physics and PhD in Biophysics from the University of California, Berkeley. He is the Wallenberg-Bienenstock Professor and a professor in the Department of Bioengineering, Department of Microbiology and Immunology and the SLAC National Accelerator Laboratory at Stanford University. He is a pioneer in methodology development for electron cryomicroscopy (cryo-EM). His work has made multiple transformational contributions in developing single particle cryo-EM as a tool for the structural determination of molecular machines at atomic resolution. For three decades, Dr. Chiu directed an NIH funded 3DEM Resource Center. Dr. Chiu’s research, collaboration and training efforts have been recognized by his elected membership to the Academia Sinica, Taiwan (2008), and the United States National Academy of Sciences (2012), in addition to several honors.</p>
+          </details>
+        </li>
+        <li class="person" id="gabriel-rocklin">
+          <div class="person-heading">
+            <img src="images/people/gabriel-rocklin.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Gabriel Rocklin</h3><p class="affiliation">Northwestern University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Gabriel Rocklin</span></summary>
+            <p>Gabriel Rocklin is Assistant Professor of Pharmacology at Northwestern University, a member of Northwestern’s Center for Synthetic Biology, and a Rosetta Commons Principal Investigator. He completed his Ph.D. in Biophysics at the University of California, San Francisco and then did postdoctoral research at the University of Washington’s Institute for Protein Design. His lab focuses on developing high-throughput experimental methods and new computational models to understand protein biophysics and accelerate protein design. He is the recipient of an NIH New Innovator Award.</p>
+          </details>
+        </li>
+        <li class="person" id="stephanie-wankowicz">
+          <div class="person-heading">
+            <img src="images/people/stephanie-wankowicz.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Stephanie Wankowicz</h3><p class="affiliation">Astera Institute</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Stephanie Wankowicz</span></summary>
+            <p>Stephanie Wankowicz is a computational structural biologist and the Scientific Program Director of the Prism Program at the Astera Institute. There she leads an effort to rebuild the structural biology pipeline around conformational ensembles instead of single static structures. She develops algorithms that model these ensembles from X-ray crystallography and cryo-EM data, showing how protein dynamics and entropy shape biological function, specificity, and drug binding.</p>
+          </details>
+        </li>
+        <li class="person" id="alisia-fadini">
+          <div class="person-heading">
+            <img src="images/people/alisia-fadini.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Alisia Fadini</h3><p class="affiliation">Columbia University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Alisia Fadini</span></summary>
+            <p>Alisia Fadini is a postdoctoral fellow in Mohammed AlQuraishi’s lab in the Department of Systems Biology at Columbia University. She studies how proteins move and how those movements shape their function. Her work combines ultrafast X-ray crystallography with machine learning to detect protein conformations that are difficult to distinguish in experimental data. As a member of the Reciprocal Space Station team, she has helped develop software for identifying sparsely populated conformations in crystals and for refining AlphaFold predictions against experimental measurements. EPFL has appointed her to a tenure-track assistant professorship in physics.</p>
+          </details>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <section class="section" id="program">
@@ -127,7 +224,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
           <tr><th scope="row">Experimental Data<span>Capabilities and opportunities · Invited talks and panel</span></th><td>Speakers TBA</td></tr>
           <tr><th scope="row">Lightning Pitches<span>Pitch a biological problem</span></th><td>Invited participants and selected submissions</td></tr>
           <tr><th scope="row">Lunch</th><td></td></tr>
-          <tr><th scope="row">Contributed Talks and Panel<span>Three oral presentations</span></th><td>Selected authors</td></tr>
+          <tr><th scope="row">Contributed Talks and Panel</th><td>Selected authors</td></tr>
           <tr><th scope="row">Poster Session</th><td>Accepted authors</td></tr>
           <tr><th scope="row">Defining and Connecting Ensembles<span>Small groups compare what their approaches to ensembles capture and how those approaches might fit together.</span></th><td>All attendees</td></tr>
           <tr><th scope="row">Bridging Models, Experiments, and Biological Function<span>Invited talks and panel</span></th><td>Speakers TBA</td></tr>
@@ -139,131 +236,139 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   <section class="section" id="submissions">
     <h2>Call for papers</h2>
     <div class="content">
-      <p>Submission dates and the OpenReview link are forthcoming. The workshop is non-archival and uses double-blind review.</p>
+      <h3 id="important-dates">Important dates</h3>
+      <dl class="dates" aria-labelledby="important-dates">
+        <div><dt>Submission deadline</dt><dd><time datetime="2027-01-28">January 28, 2027</time> AOE</dd></div>
+        <div><dt>Acceptance decisions</dt><dd><time datetime="2027-02-22">February 22, 2027</time> AOE</dd></div>
+      </dl>
+      <p>Both dates use Anywhere on Earth (AOE). The OpenReview link is forthcoming. The workshop is non-archival and uses double-blind review.</p>
       <div class="tracks">
         <article class="track">
-          <h3>Regular Papers</h3>
-          <p class="type">6–8 pages, excluding references</p>
-          <p>Submissions are considered for contributed talks and posters. Accepted full papers and their posters will be made publicly available.</p>
+          <h3>Regular and Tiny Papers</h3>
+          <p class="type">Regular · 6–8 pages</p>
+          <p>Regular Papers are considered for contributed talks and posters. Accepted full papers and their posters will be made publicly available.</p>
+          <p class="type">Tiny · 3–4 pages</p>
+          <p>Submit a focused study or a preliminary result. Tiny Papers are considered for posters. Titles and abstracts will be made public.</p>
         </article>
         <article class="track">
-          <h3>Tiny Papers</h3>
-          <p class="type">3–4 pages, excluding references</p>
-          <p>Submit a focused study, a preliminary result, or a <strong>Pitch a biological problem</strong> entry describing an open question that better conformational predictions could help answer. Tiny Papers are considered for posters, and selected pitches will be presented in the lightning round. Titles and abstracts will be made public.</p>
+          <h3>Pitch a biological problem</h3>
+          <p class="type">3–4 pages</p>
+          <p>Describe an open biological question and explain how better predictions of biomolecular conformations could help answer it.</p>
+          <p>Pitches are considered for posters. Selected authors will also present their questions in the lightning round. Titles and abstracts will be made public.</p>
         </article>
       </div>
       <p>The workshop welcomes first-time authors and contributors from underrepresented groups across computational and experimental research. Details about travel grant opportunities to follow.</p>
+      <p><a href="https://forms.gle/MjQtYk27xjwqK4dbA">Nominate yourself as a reviewer</a></p>
     </div>
   </section>
 
   <section class="section" id="organizers">
     <h2>Organizers</h2>
     <div class="content">
-      <ul class="organizers">
-        <li><strong>Ishan Gaur</strong><span class="affiliation">UC Berkeley</span></li>
-        <li><strong>Jessica Karaguesian</strong><span class="affiliation">Stanford University</span></li>
-        <li><strong>Minji Lee</strong><span class="affiliation">Columbia University</span></li>
-        <li><strong>Daniel Richman</strong><span class="affiliation">Stanford University</span></li>
-        <li><strong>Mohammed AlQuraishi</strong><span class="affiliation">Columbia University</span></li>
-        <li><strong>Ron Dror</strong><span class="affiliation">Stanford University</span></li>
-        <li><strong>Jennifer Listgarten</strong><span class="affiliation">UC Berkeley</span></li>
+      <ul class="people">
+        <li class="person" id="ishan-gaur">
+          <div class="person-heading">
+            <img src="images/people/ishan-gaur.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Ishan Gaur</h3><p class="affiliation">UC Berkeley</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Ishan Gaur</span></summary>
+            <p>Ishan Gaur is a PhD student in EECS at UC Berkeley, advised by Jennifer Listgarten. His research focuses on discrete diffusion and function-conditioned sequence design models for various therapeutics and synthetic biology applications. Ishan has previous experience sourcing industry sponsorship for academic events and is a first-time workshop organizer.</p>
+          </details>
+        </li>
+        <li class="person" id="jessica-karaguesian">
+          <div class="person-heading">
+            <img src="images/people/jessica-karaguesian.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Jessica Karaguesian</h3><p class="affiliation">Stanford University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Jessica Karaguesian</span></summary>
+            <p>Jessica Karaguesian is a PhD student in Bioengineering at Stanford University, advised by Ron Dror and Polly Fordyce. Her research focuses on machine learning methods for modeling and sampling conformational ensembles, as well as experimental method development for generating protein interaction datasets at scale. Previously, she worked on combining atomistic simulations and machine learning for materials property prediction and design.</p>
+          </details>
+        </li>
+        <li class="person" id="minji-lee">
+          <div class="person-heading">
+            <img src="images/people/minji-lee.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Minji Lee</h3><p class="affiliation">Columbia University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Minji Lee</span></summary>
+            <p>Minji Lee is a PhD student in Computer Science at Columbia University, advised by Mohammed AlQuraishi. Her research focuses on predicting and designing protein conformations, including developing open-source protein structure prediction and design models and adapting them to capture diverse conformational states.</p>
+          </details>
+        </li>
+        <li class="person" id="daniel-richman">
+          <div class="person-heading">
+            <img src="images/people/daniel-richman.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Daniel Richman</h3><p class="affiliation">Stanford University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Daniel Richman</span></summary>
+            <p>Daniel Richman is a PhD student in Computer Science at Stanford University, advised by Ron Dror. His research focuses on methods for protein conformational sampling and prediction, and on integrating computational pipelines with high-throughput experimental methods for peptide design. Prior to graduate school, he spent five years at D. E. Shaw Research working on enhanced sampling methods for molecular dynamics simulations, with a focus on protein-protein interactions and small molecule drug discovery.</p>
+          </details>
+        </li>
+        <li class="person" id="mohammed-alquraishi">
+          <div class="person-heading">
+            <img src="images/people/mohammed-alquraishi.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Mohammed AlQuraishi</h3><p class="affiliation">Columbia University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Mohammed AlQuraishi</span></summary>
+            <p>Mohammed AlQuraishi is an Assistant Professor in the Department of Systems Biology and a member of Columbia’s Program for Mathematical Genomics, where he works at the intersection of machine learning, biophysics, and systems biology. The AlQuraishi Lab focuses on two biological perspectives: the molecular and systems levels. On the molecular side, the lab develops machine learning models for predicting protein structure and function, protein-ligand interactions, and learned representations of proteins and proteomes. On the systems side, the lab applies these models in a proteome-wide fashion to investigate the organization, combinatorial logic, and computational paradigms of signal transduction networks, how these networks vary in human populations, and how they are dysregulated in human diseases, particularly cancer. Mohammed AlQuraishi has extensive experience organizing scientific meetings, including serving as lead organizer of the Keystone Symposium on Machine Learning Applied to Macromolecular Structure and Function (2025), and co-organizer of the EMBL AI and Biology Symposium (2026), EMBL AI and Biology Symposium (2024), and AI Meets Cancer Research Symposium (2023).</p>
+          </details>
+        </li>
+        <li class="person" id="ron-dror">
+          <div class="person-heading">
+            <img src="images/people/ron-dror.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Ron Dror</h3><p class="affiliation">Stanford University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Ron Dror</span></summary>
+            <p>Ron Dror is the Cheriton Family Professor of Computer Science in the Stanford Artificial Intelligence Lab. Dr. Dror leads a research group that uses molecular simulation and machine learning to elucidate biomolecular structure, dynamics, and function, and to guide the development of more effective medicines. He collaborates extensively with experimentalists in both academia and industry. Before moving to Stanford, Dr. Dror served as second-in-command of D. E. Shaw Research, a hundred-person company, having joined as its first hire. He designed computer hardware, software, and algorithms that accelerate molecular dynamics simulations by orders of magnitude, and applied these simulations to the study of protein function, protein folding, and protein-drug interactions. He has been awarded a Fulbright Scholarship and fellowships from the National Science Foundation, the Department of Defense, and the Whitaker Foundation, as well as two Gordon Bell Prizes and several Best Paper awards. His work has been highlighted by Science as a top-10 breakthrough of the year. Ron was one of the founding organizers of the widely attended Machine Learning in Structural Biology workshop.</p>
+          </details>
+        </li>
+        <li class="person" id="jennifer-listgarten">
+          <div class="person-heading">
+            <img src="images/people/jennifer-listgarten.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Jennifer Listgarten</h3><p class="affiliation">UC Berkeley</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Jennifer Listgarten</span></summary>
+            <p>Jennifer Listgarten is a Professor in the Department of Electrical Engineering and Computer Science, the Center for Computational Biology, and the Bioengineering program at the University of California, Berkeley where she holds the Jeffrey Huber and Angel Vossough Chancellor’s Chair in Computational Biomedicine. She is also a member of the steering committee for the Berkeley AI Research (BAIR) Lab, an ISCB Fellow, and an Arc Investigator. From 2007 to 2017 she was at Microsoft Research. Jennifer’s research centers on machine learning methods for learning protein sequence-function relationships and machine learning methods for protein design. Jennifer was previously the co-organizer of the AI≡Science: Strengthening the Bond Between the Sciences and Artificial Intelligence workshop at the Simons Institute (2024).</p>
+          </details>
+        </li>
       </ul>
+    </div>
+  </section>
+  <section class="section" id="sponsors">
+    <h2>Sponsors</h2>
+    <p>TBD</p>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>FAQ</h2>
+    <div class="content">
+      <div class="faq-item">
+        <h3>Will accepted papers appear in archival proceedings?</h3>
+        <p>The workshop is non-archival. We’ll share accepted Regular Papers and their posters publicly. For Tiny Papers and “Pitch a biological problem” submissions, we’ll share only the titles and abstracts of accepted entries.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Will travel grants be available?</h3>
+        <p>Yes, we’re offering travel grants. We’ll post details here later.</p>
+      </div>
     </div>
   </section>
 </main>
 <footer>
-  <div class="wrap"><span>Conformations + X · ICLR Workshop</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap"><span>Conformations + X · ICLR 2027 Workshop</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <script>
-// Draw a schematic energy surface from three Gaussian wells. The contour
-// lines are computed at a fixed set of levels using marching triangles.
-const canvas = document.getElementById("landscape");
-const ctx = canvas.getContext("2d");
-const {width, height} = canvas;
-const wells = [
-  {x:190,y:231,sx:126,sy:100,angle:-.65,depth:1.31},
-  {x:471,y:171,sx:122,sy:85,angle:.43,depth:1.43},
-  {x:482,y:435,sx:103,sy:116,angle:-.55,depth:1.58}
-];
-function energy(x, y) {
-  let value = .19 * Math.sin((x + y * .75) / 130) + .13 * Math.cos(y / 120);
-  for (const well of wells) {
-    const dx = x - well.x;
-    const dy = y - well.y;
-    const parallel = dx * Math.cos(well.angle) + dy * Math.sin(well.angle);
-    const across = dy * Math.cos(well.angle) - dx * Math.sin(well.angle);
-    value -= well.depth * Math.exp(-.5 * ((parallel / well.sx)**2 + (across / well.sy)**2));
-  }
-  return value;
-}
-
-const image = ctx.createImageData(width, height);
-for (let y = 0; y < height; y++) {
-  for (let x = 0; x < width; x++) {
-    const index = (x + y * width) * 4;
-    const depth = Math.max(0, Math.min(1, (.12 - energy(x, y)) / 1.72));
-    const grain = ((x * 1317 ^ y * 7297 ^ x * y * 17) & 15) / 3 - 2.5;
-    image.data[index] = 243 - 111 * depth + grain;
-    image.data[index + 1] = 237 - 135 * depth + grain;
-    image.data[index + 2] = 235 - 59 * depth + grain;
-    image.data[index + 3] = 255;
-  }
-}
-ctx.putImageData(image, 0, 0);
-
-function triangleContour(vertices, level) {
-  const crossings = [];
-  for (let edge = 0; edge < 3; edge++) {
-    const [x1,y1,z1] = vertices[edge];
-    const [x2,y2,z2] = vertices[(edge + 1) % 3];
-    if ((z1 < level) === (z2 < level)) continue;
-    const fraction = (level - z1) / (z2 - z1);
-    crossings.push([x1 + fraction * (x2 - x1), y1 + fraction * (y2 - y1)]);
-  }
-  if (crossings.length === 2) {
-    ctx.moveTo(...crossings[0]);
-    ctx.lineTo(...crossings[1]);
-  }
-}
-
-const grid = [];
-const step = 6;
-for (let y = 0; y <= height + step; y += step) {
-  const row = [];
-  for (let x = 0; x <= width + step; x += step) row.push([x, y, energy(x, y)]);
-  grid.push(row);
-}
-for (let level = -1.66; level < .2; level += .068) {
-  ctx.beginPath();
-  ctx.strokeStyle = level < -.65 ? "rgba(255,250,240,.47)" : "rgba(64,43,92,.39)";
-  ctx.lineWidth = 1;
-  for (let row = 0; row < grid.length - 1; row++) {
-    for (let col = 0; col < grid[row].length - 1; col++) {
-      const a = grid[row][col], b = grid[row][col + 1];
-      const c = grid[row + 1][col], d = grid[row + 1][col + 1];
-      triangleContour([a,b,c], level);
-      triangleContour([b,d,c], level);
-    }
-  }
-  ctx.stroke();
-}
-
-ctx.strokeStyle = "#fff8ec";
-ctx.lineWidth = 2;
-ctx.setLineDash([4,7]);
-ctx.beginPath();
-ctx.moveTo(190,231);
-ctx.bezierCurveTo(285,281,350,169,471,171);
-ctx.bezierCurveTo(542,219,369,291,482,435);
-ctx.stroke();
-ctx.setLineDash([]);
-for (const [index, {x, y}] of wells.entries()) {
-  ctx.beginPath();
-  ctx.arc(x, y, 5, 0, Math.PI * 2);
-  ctx.fillStyle = "#fff8ec";
-  ctx.fill();
-  ctx.font = "18px monospace";
-  ctx.fillText(String.fromCharCode(65 + index), x + 12, y - 10);
+const notebookView = document.documentElement.classList.contains("notebook");
+const illustrations = notebookView ? ["motion.js", "hinge.js", "section-illustrations.js"] : ["landscape.js"];
+for (const source of illustrations) {
+  const script = document.createElement("script");
+  script.async = false;
+  script.src = source;
+  document.body.append(script);
 }
 </script>
 </body>
