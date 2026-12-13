@@ -1,0 +1,156 @@
+/* Both views share the workshop content. */
+.landscape-animation, .notebook .classic-figure { display: none; }
+
+.notebook {
+  --paper: #fcf9f4;
+  --ink: #312639;
+  --muted: #655a69;
+  --accent: #684384;
+  --tint: #f0e9f5;
+  --line: #d9d0d9;
+}
+.notebook header, .notebook footer { background: #f5eff6; }
+.notebook header { border-bottom: 1px solid var(--line); }
+.notebook footer { border-top: 1px solid var(--line); }
+.notebook header .wrap, .notebook footer .wrap { border: 0; }
+.notebook .brand { color: var(--ink); letter-spacing: -.045em; }
+.notebook .brand span { background: linear-gradient(transparent 75%, #e1cfe9 75%); }
+.notebook nav { align-items: center; gap: .25rem 1.1rem; }
+.notebook .back-to-top, .footer-conference {
+  color: var(--accent);
+  font: .85rem/1.4 var(--sans);
+}
+.notebook nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 500;
+}
+.footer-signature { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+.notebook .back-to-top { padding: .6rem .8rem; border: 1px solid #cbb8d5; border-radius: .65rem; text-decoration: none; }
+.notebook .back-to-top:hover { background: var(--tint); }
+.notebook .conference {
+  font: 600 clamp(1.12rem, 2vw, 1.55rem)/1.3 var(--sans);
+  letter-spacing: -.02em;
+}
+.notebook .hero h1 { letter-spacing: -.065em; }
+.notebook .hero h1 em {
+  display: table;
+  margin-block: .1em .17em;
+  padding-right: .16em;
+  background: linear-gradient(transparent 82%, #e6d7f0 82%, #e6d7f0 95%, transparent 95%);
+  transform: rotate(-3deg);
+}
+.notebook .button {
+  border-radius: .65rem;
+  box-shadow: 0 3px 0 #442a58;
+}
+.notebook .track { border-radius: .75rem; }
+.notebook .person-heading img { outline: 3px solid var(--tint); outline-offset: 2px; }
+.notebook .landscape-animation {
+  display: block;
+  justify-self: center;
+  width: 90%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.landscape-animation:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+#energy-journey { border: 0; background: transparent; }
+
+.section-art {
+  display: block;
+  width: min(90%, 16.2rem);
+  margin: .85rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#faq .section-art { cursor: default; }
+.section-art canvas { border: 0; background: transparent; }
+#speakers .section-art { width: min(90%, 18rem); }
+.section-art:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 790px) {
+  .illustrated-heading { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .section-art { width: clamp(5.85rem, 23.4vw, 9.9rem); margin: 0; flex: none; }
+  #speakers .section-art { width: clamp(6.57rem, 26.1vw, 10.98rem); }
+  #faq .section-art { width: clamp(7.2rem, 36vw, 11.7rem); }
+}
+
+.program-timeline {
+  display: grid;
+  grid-template-columns: clamp(3.5rem, 6vw, 5.125rem) minmax(0, 1fr);
+  column-gap: .35rem;
+}
+.program-timeline .timeline-art {
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+.timeline-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 600px) {
+  .program-timeline { grid-template-columns: 2.9rem minmax(0, 1fr); column-gap: .25rem; }
+}
+
+@media (max-width: 52rem) {
+  .notebook header .wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-block: .7rem .25rem;
+  }
+  .notebook nav { width: 100%; justify-content: space-between; gap: 0 .35rem; }
+}
+/* On phones, give the schedule a single reading column beside the microtubule. */
+@media (max-width: 600px) {
+  .notebook footer .wrap { flex-wrap: wrap; }
+  .footer-signature { flex-direction: column; }
+  .notebook .back-to-top { flex: none; }
+  .notebook .hero { padding-block: 2rem 1.25rem; gap: .6rem; }
+  .notebook .hero h1 { font-size: clamp(3rem, 13vw, 4.75rem); }
+  .notebook .hero .actions { margin-top: 1.3rem; }
+  .notebook .actions a, .notebook .person summary { min-height: 44px; align-content: center; }
+  .notebook .actions a { display: inline-flex; align-items: center; }
+  .notebook .landscape-animation { max-width: 20.7rem; }
+  .notebook .section { padding-block: 1.85rem; gap: .85rem; }
+  .illustrated-heading .section-art { width: min(41.4%, 11.25rem); }
+  #speakers .section-art { width: min(44.1%, 12.375rem); }
+  #faq .section-art { width: min(41.4%, 11.25rem); }
+  #submissions .illustrated-heading { flex-direction: column; align-items: flex-start; }
+  #submissions .section-art { width: min(90%, 16.2rem); margin-inline: auto; }
+  .notebook .people { gap: .35rem; }
+  .notebook .person {
+    --portrait-inset: 4.45rem;
+    position: relative;
+    min-height: 4.65rem;
+    padding: .75rem 0 0 var(--portrait-inset);
+  }
+  .notebook .person-heading { display: block; min-height: 0; }
+  .notebook .person-heading img { position: absolute; left: .2rem; top: .8rem; width: 3.4rem; }
+  .notebook .person-heading h3 { font-size: 1.24rem; }
+  .notebook .person-heading .affiliation { margin-top: .13rem; }
+  .notebook .person details { margin: 0; }
+  .notebook .person details p { margin: .1rem 0 .8rem calc(-1 * var(--portrait-inset)); }
+  .notebook .program-timeline { grid-template-columns: clamp(3.25rem, 15vw, 4.25rem) minmax(0,1fr); }
+  .program-timeline .program, .program-timeline tbody, .program-timeline tr { display: block; }
+  .program-timeline thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .program-timeline tbody tr { border-top: 1px solid var(--line); padding: .65rem 0; }
+  .program-timeline .program th, .program-timeline .program td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .program-timeline .program tbody th { font-weight: 600; line-height: 1.4; }
+  .program-timeline .program tbody th span { margin-top: .25rem; }
+  .program-timeline .program td:not(:empty) { margin-top: .25rem; font-size: .85rem; }
+  .program td.session-speakers { display: none; }
+  .notebook .dates div { display: grid; gap: .1rem; }
+}
