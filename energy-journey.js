@@ -72,8 +72,15 @@
     paint("M-25 -12 Q-36 -13 -36 -3 L-36 9 Q-35 16 -24 14 L-17 8 L-19 -10Z", "#f1b398");
     paint("M-36 -15 Q-37 -21 -31 -21 L-20 -20 Q-14 -19 -16 -13 Q-17 -9 -22 -10 L-32 -10 Q-36 -10 -36 -15Z", "#fae8c8", ink, 2);
     paint("M-31 -19 q4 3 0 7", null, "#ac8176", 1.6);
-    paint("M-25 -6 Q-31 -18 -19 -24 Q-12 -32 -2 -27 Q10 -35 18 -23 Q30 -21 26 -9 Q35 0 25 10 Q26 21 12 21 Q3 30 -7 22 Q-22 27 -25 14 Q-35 5 -25 -6Z", "#c5a6d7");
-    paint("M-19 -13 q2 -7 8 -6 M-20 8 q0 7 7 8", null, "#9872aa", 2.2);
+    // Hold each basin's silhouette and open the cleft while crossing the ridge.
+    const across = Math.max(0, Math.min(1, ((x - left) / (right - left) - .18) / .64));
+    const fold = across * across * (3 - 2 * across);
+    paint(`M-25 -6 Q${-31 - 8*fold} -18 ${-19 - 5*fold} ${-24 - 8*fold}
+      Q${-12 - 5*fold} ${-32 - 14*fold} -2 ${-27 + 16*fold}
+      Q${10 + 6*fold} ${-35 - 10*fold} ${18 + 9*fold} -23
+      Q${30 + 10*fold} -21 ${26 + 9*fold} -9 Q${35 + 8*fold} 0 ${25 + 4*fold} 10
+      Q26 21 12 21 Q3 ${30 - 6*fold} -7 22 Q-22 27 -25 14 Q-35 5 -25 -6Z`, "#c5a6d7");
+    paint(`M${-19 - 4*fold} ${-13 - 6*fold} q2 -7 8 -6 M-20 8 q0 7 7 8`, null, "#9872aa", 2.2);
     paint("M6 -9 v2 M18 -10 v2", null, ink, 3.5);
     paint("M10 -2 q3 3 5 -1", null, ink, 1.8);
     if (climbing) {
@@ -117,5 +124,5 @@
   ctx.setTransform(canvas.width / 500, 0, 0, canvas.height / 305, 0, 0);
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
-  animateConformation(button, "a little protein hiking a two-basin energy landscape and sweating uphill", render, 12500);
+  animateConformation(button, "a little protein sweating uphill and changing shape between two energy basins", render, 12500);
 })();

@@ -112,7 +112,7 @@ if (new URLSearchParams(location.search).get("view") !== "classic") {
         <a href="#submissions">Call for papers</a>
       </div>
     </div>
-    <button class="landscape-animation" id="landscape-toggle" type="button" aria-label="Pause animation of a little protein hiking a two-basin energy landscape and sweating uphill">
+    <button class="landscape-animation" id="landscape-toggle" type="button" aria-label="Pause animation of a little protein sweating uphill and changing shape between two energy basins">
       <canvas id="energy-journey" width="1000" height="610" aria-hidden="true"></canvas>
     </button>
     <figure class="classic-figure">
@@ -220,7 +220,7 @@ if (new URLSearchParams(location.search).get("view") !== "classic") {
           <tr><th scope="row">Experimental Data<span>Invited talks and panel</span></th><td class="session-speakers">Speakers</td></tr>
           <tr><th scope="row">Lightning Pitches<span>Pitch a biological problem</span></th><td>Invited participants and selected submissions</td></tr>
           <tr data-lunch-break><th scope="row">Lunch</th><td></td></tr>
-          <tr><th scope="row">Contributed Talks and Panel</th><td>Selected authors</td></tr>
+          <tr><th scope="row">Contributed Talks</th><td>Selected authors</td></tr>
           <tr><th scope="row">Poster Session</th><td>Accepted authors</td></tr>
           <tr><th scope="row">Defining and Connecting Ensembles<span>Small groups compare what their approaches to ensembles capture and how those approaches might fit together.</span></th><td>All attendees</td></tr>
           <tr><th scope="row">Bridging Models, Experiments, and Biological Function<span>Invited talks and panel</span></th><td class="session-speakers">Speakers</td></tr>
@@ -262,6 +262,26 @@ if (new URLSearchParams(location.search).get("view") !== "classic") {
     <h2>Organizers</h2>
     <div class="content">
       <ul class="people">
+        <li class="person" id="mohammed-alquraishi">
+          <div class="person-heading">
+            <img src="images/people/mohammed-alquraishi.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Mohammed AlQuraishi</h3><p class="affiliation">Columbia University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Mohammed AlQuraishi</span></summary>
+            <p>Mohammed AlQuraishi is an Assistant Professor in the Department of Systems Biology and a member of Columbia’s Program for Mathematical Genomics, where he works at the intersection of machine learning, biophysics, and systems biology. The AlQuraishi Lab focuses on two biological perspectives: the molecular and systems levels. On the molecular side, the lab develops machine learning models for predicting protein structure and function, protein-ligand interactions, and learned representations of proteins and proteomes. On the systems side, the lab applies these models in a proteome-wide fashion to investigate the organization, combinatorial logic, and computational paradigms of signal transduction networks, how these networks vary in human populations, and how they are dysregulated in human diseases, particularly cancer. Mohammed AlQuraishi has extensive experience organizing scientific meetings, including serving as lead organizer of the Keystone Symposium on Machine Learning Applied to Macromolecular Structure and Function (2025), and co-organizer of the EMBL AI and Biology Symposium (2026), EMBL AI and Biology Symposium (2024), and AI Meets Cancer Research Symposium (2023).</p>
+          </details>
+        </li>
+        <li class="person" id="ron-dror">
+          <div class="person-heading">
+            <img src="images/people/ron-dror.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Ron Dror</h3><p class="affiliation">Stanford University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Ron Dror</span></summary>
+            <p>Ron Dror is the Cheriton Family Professor of Computer Science in the Stanford Artificial Intelligence Lab. Dr. Dror leads a research group that uses molecular simulation and machine learning to elucidate biomolecular structure, dynamics, and function, and to guide the development of more effective medicines. He collaborates extensively with experimentalists in both academia and industry. Before moving to Stanford, Dr. Dror served as second-in-command of D. E. Shaw Research, a hundred-person company, having joined as its first hire. He designed computer hardware, software, and algorithms that accelerate molecular dynamics simulations by orders of magnitude, and applied these simulations to the study of protein function, protein folding, and protein-drug interactions. He has been awarded a Fulbright Scholarship and fellowships from the National Science Foundation, the Department of Defense, and the Whitaker Foundation, as well as two Gordon Bell Prizes and several Best Paper awards. His work has been highlighted by Science as a top-10 breakthrough of the year. Ron was one of the founding organizers of the widely attended Machine Learning in Structural Biology workshop.</p>
+          </details>
+        </li>
         <li class="person" id="ishan-gaur">
           <div class="person-heading">
             <img src="images/people/ishan-gaur.webp" width="96" height="96" loading="lazy" alt="">
@@ -292,36 +312,6 @@ if (new URLSearchParams(location.search).get("view") !== "classic") {
             <p>Minji Lee is a PhD student in Computer Science at Columbia University, advised by Mohammed AlQuraishi. Her research focuses on predicting and designing protein conformations, including developing open-source protein structure prediction and design models and adapting them to capture diverse conformational states.</p>
           </details>
         </li>
-        <li class="person" id="daniel-richman">
-          <div class="person-heading">
-            <img src="images/people/daniel-richman.webp" width="96" height="96" loading="lazy" alt="">
-            <div><h3>Daniel Richman</h3><p class="affiliation">Stanford University</p></div>
-          </div>
-          <details>
-            <summary>Biography<span class="sr-only"> of Daniel Richman</span></summary>
-            <p>Daniel Richman is a PhD student in Computer Science at Stanford University, advised by Ron Dror. His research focuses on methods for protein conformational sampling and prediction, and on integrating computational pipelines with high-throughput experimental methods for peptide design. Prior to graduate school, he spent five years at D. E. Shaw Research working on enhanced sampling methods for molecular dynamics simulations, with a focus on protein-protein interactions and small molecule drug discovery.</p>
-          </details>
-        </li>
-        <li class="person" id="mohammed-alquraishi">
-          <div class="person-heading">
-            <img src="images/people/mohammed-alquraishi.webp" width="96" height="96" loading="lazy" alt="">
-            <div><h3>Mohammed AlQuraishi</h3><p class="affiliation">Columbia University</p></div>
-          </div>
-          <details>
-            <summary>Biography<span class="sr-only"> of Mohammed AlQuraishi</span></summary>
-            <p>Mohammed AlQuraishi is an Assistant Professor in the Department of Systems Biology and a member of Columbia’s Program for Mathematical Genomics, where he works at the intersection of machine learning, biophysics, and systems biology. The AlQuraishi Lab focuses on two biological perspectives: the molecular and systems levels. On the molecular side, the lab develops machine learning models for predicting protein structure and function, protein-ligand interactions, and learned representations of proteins and proteomes. On the systems side, the lab applies these models in a proteome-wide fashion to investigate the organization, combinatorial logic, and computational paradigms of signal transduction networks, how these networks vary in human populations, and how they are dysregulated in human diseases, particularly cancer. Mohammed AlQuraishi has extensive experience organizing scientific meetings, including serving as lead organizer of the Keystone Symposium on Machine Learning Applied to Macromolecular Structure and Function (2025), and co-organizer of the EMBL AI and Biology Symposium (2026), EMBL AI and Biology Symposium (2024), and AI Meets Cancer Research Symposium (2023).</p>
-          </details>
-        </li>
-        <li class="person" id="ron-dror">
-          <div class="person-heading">
-            <img src="images/people/ron-dror.webp" width="96" height="96" loading="lazy" alt="">
-            <div><h3>Ron Dror</h3><p class="affiliation">Stanford University</p></div>
-          </div>
-          <details>
-            <summary>Biography<span class="sr-only"> of Ron Dror</span></summary>
-            <p>Ron Dror is the Cheriton Family Professor of Computer Science in the Stanford Artificial Intelligence Lab. Dr. Dror leads a research group that uses molecular simulation and machine learning to elucidate biomolecular structure, dynamics, and function, and to guide the development of more effective medicines. He collaborates extensively with experimentalists in both academia and industry. Before moving to Stanford, Dr. Dror served as second-in-command of D. E. Shaw Research, a hundred-person company, having joined as its first hire. He designed computer hardware, software, and algorithms that accelerate molecular dynamics simulations by orders of magnitude, and applied these simulations to the study of protein function, protein folding, and protein-drug interactions. He has been awarded a Fulbright Scholarship and fellowships from the National Science Foundation, the Department of Defense, and the Whitaker Foundation, as well as two Gordon Bell Prizes and several Best Paper awards. His work has been highlighted by Science as a top-10 breakthrough of the year. Ron was one of the founding organizers of the widely attended Machine Learning in Structural Biology workshop.</p>
-          </details>
-        </li>
         <li class="person" id="jennifer-listgarten">
           <div class="person-heading">
             <img src="images/people/jennifer-listgarten.webp" width="96" height="96" loading="lazy" alt="">
@@ -330,6 +320,16 @@ if (new URLSearchParams(location.search).get("view") !== "classic") {
           <details>
             <summary>Biography<span class="sr-only"> of Jennifer Listgarten</span></summary>
             <p>Jennifer Listgarten is a Professor in the Department of Electrical Engineering and Computer Science, the Center for Computational Biology, and the Bioengineering program at the University of California, Berkeley where she holds the Jeffrey Huber and Angel Vossough Chancellor’s Chair in Computational Biomedicine. She is also a member of the steering committee for the Berkeley AI Research (BAIR) Lab, an ISCB Fellow, and an Arc Investigator. From 2007 to 2017 she was at Microsoft Research. Jennifer’s research centers on machine learning methods for learning protein sequence-function relationships and machine learning methods for protein design. Jennifer was previously the co-organizer of the AI≡Science: Strengthening the Bond Between the Sciences and Artificial Intelligence workshop at the Simons Institute (2024).</p>
+          </details>
+        </li>
+        <li class="person" id="daniel-richman">
+          <div class="person-heading">
+            <img src="images/people/daniel-richman.webp" width="96" height="96" loading="lazy" alt="">
+            <div><h3>Daniel Richman</h3><p class="affiliation">Stanford University</p></div>
+          </div>
+          <details>
+            <summary>Biography<span class="sr-only"> of Daniel Richman</span></summary>
+            <p>Daniel Richman is a PhD student in Computer Science at Stanford University, advised by Ron Dror. His research focuses on methods for protein conformational sampling and prediction, and on integrating computational pipelines with high-throughput experimental methods for peptide design. Prior to graduate school, he spent five years at D. E. Shaw Research working on enhanced sampling methods for molecular dynamics simulations, with a focus on protein-protein interactions and small molecule drug discovery.</p>
           </details>
         </li>
       </ul>
