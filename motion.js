@@ -1,5 +1,6 @@
 // Share the same tap-to-pause and reduced-motion behavior across all illustrations.
-function animateConformation(button, describe, render, period = 6500) {
+function animateConformation(element, describe, render, period = 6500) {
+  const interactive = element instanceof HTMLButtonElement;
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
   let playing = !preference.matches;
   let visible = false;
@@ -18,14 +19,17 @@ function animateConformation(button, describe, render, period = 6500) {
   function update() {
     cancelAnimationFrame(frameId);
     previous = null;
-    button.setAttribute("aria-label", (playing ? "Pause" : "Play") + " animation of " + describe);
+    const action = interactive ? (playing ? "Pause animation of " : "Play animation of ") : "Animation of ";
+    element.setAttribute("aria-label", action + describe);
     if (playing && visible && !document.hidden) frameId = requestAnimationFrame(frame);
   }
 
-  button.addEventListener("click", () => {
-    playing = !playing;
-    update();
-  });
+  if (interactive) {
+    element.addEventListener("click", () => {
+      playing = !playing;
+      update();
+    });
+  }
   preference.addEventListener("change", () => {
     playing = !preference.matches;
     update();
@@ -34,7 +38,7 @@ function animateConformation(button, describe, render, period = 6500) {
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     update();
-  }).observe(button);
+  }).observe(element);
   render(0, 0);
   update();
 }

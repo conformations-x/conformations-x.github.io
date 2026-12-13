@@ -85,6 +85,6 @@ for (const [index, {x, y}] of wells.entries()) {
   ctx.arc(x, y, 5, 0, Math.PI * 2);
   ctx.fillStyle = "#fff8ec";
   ctx.fill();
-  ctx.font = "18px monospace";
+  ctx.font = "18px system-ui, sans-serif";
   ctx.fillText(String.fromCharCode(65 + index), x + 12, y - 10);
 }
