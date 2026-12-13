@@ -52,36 +52,59 @@
     });
   }
 
-  // Speakers: GPCR signaling, a research theme of the invited speakers.
-  // In the active beta-2 receptor the intracellular end of TM6 swings out.
-  // https://www.rcsb.org/structure/3SN6 and https://www.rcsb.org/structure/2RH1
-  function receptor(c, t) {
-    for (const y of [52, 96]) {
-      const inward = y === 52 ? 1 : -1;
-      for (let x = 24; x <= 216; x += 10) {
-        path(c, `M${x-1} ${y} l-2 ${inward*15} M${x+1} ${y} l2 ${inward*14}`, null, "#d4c3bf", 1.4);
-        oval(c, x, y, 4, 4, "#ead9cd");
-      }
+  // A presenter demonstrates Dronpa. Violet light switches it on; blue light
+  // excites green fluorescence and can eventually switch it off again.
+  // https://pubmed.ncbi.nlm.nih.gov/15972810/
+  function lightSwitchTalk(c, t, phase) {
+    function envelope(start, end, ramp) {
+      return Math.max(0, Math.min(1, (phase - start) / ramp, (end - phase) / ramp));
     }
-    // Screen projection separates the seven membrane-spanning helices.
-    const top = [61,78,95,110,128,144,169];
-    const bottom = [67,76,99,105,126,143+24*t,177];
-    for (let i=0; i<6; i++) {
-      const above = i % 2 === 1;
-      const x = above ? top : bottom;
-      const y = above ? 45 : 104;
-      path(c, `M${x[i]} ${y} Q${(x[i]+x[i+1])/2} ${above ? 15 : 129} ${x[i+1]} ${y}`, null, ink, 2.4);
+    const violet = envelope(.18, .43, .09);
+    const blue = envelope(.44, .92, .12);
+    const glow = blue * envelope(.48, .90, .12);
+    const gesture = Math.sin(2 * Math.PI * phase);
+
+    // Slide, presenter, and a handheld demonstration light.
+    path(c, "M14 26 Q14 23 18 23 H81 Q85 23 85 27 V64 H14Z", "#f0e8f5");
+    path(c, "M23 52 H32 Q37 52 40 43 T49 42 Q54 52 58 39 T68 39 H76", null, "#9e78b1", 2.4);
+    path(c, "M38 102 Q39 79 50 78 Q65 75 70 96 L70 110 H37Z", lilac);
+    oval(c, 53, 71, 11, 12, peach, ink);
+    path(c, "M42 70 Q39 57 51 57 Q61 54 65 64 Q57 63 53 67 Q47 63 45 72Z", ink);
+    oval(c, 59, 70, 1.3, 1.5, ink);
+    path(c, "M58 76 q3 2 5 -1", null, ink, 1.4);
+    path(c, "M27 96 H70 L66 122 H32Z", cream);
+    path(c, "M25 96 H71", null, ink, 4);
+    const handY = 81 - 4 * gesture;
+    path(c, `M66 88 Q75 92 83 ${handY}`, null, ink, 4);
+    oval(c, 83, handY, 3.7, 3.7, peach, ink);
+    path(c, `M85 ${handY} l10 1`, null, ink, 4);
+
+    if (violet || blue) {
+      c.save();
+      c.globalAlpha = .78 * (violet || blue);
+      path(c, `M97 ${handY+1} Q126 ${handY-3} 165 92`, null, violet ? "#a269d8" : "#4495dc", 2.7);
+      c.restore();
     }
-    for (let i=0; i<7; i++) {
-      const rod = `M${top[i]} 44 L${bottom[i]} 103`;
-      path(c, rod, null, ink, 12);
-      path(c, rod, null, i===5 ? peach : lilac, 8.6);
-      for (const f of [.25,.48,.71]) {
-        const x=top[i]+(bottom[i]-top[i])*f;
-        path(c, `M${x-2} ${44+59*f+1} l4 -2`, null, i===5 ? "#be8078" : "#9978a9", 1.4);
-      }
-    }
-    placed(c, 97, 61, 0, () => { c.scale(.55,.7); face(c, 0, 0); });
+
+    // The chromophore sits inside the barrel; the whole protein keeps its fold.
+    placed(c, 179, 92, -.16 - .08*t, () => {
+      const halo = c.createRadialGradient(0, 0, 13, 0, 0, 53);
+      halo.addColorStop(0, `rgba(133,229,116,${.8*glow})`);
+      halo.addColorStop(1, "rgba(133,229,116,0)");
+      oval(c, 0, 0, 53, 53, halo);
+      path(c, "M-23 -20 Q-1 -34 23 -20 L21 20 Q0 36 -22 21Z", teal);
+      oval(c, 0, -20, 23, 6.7, "#dcebd4", ink);
+      path(c, "M-17 -13 Q-19 -1 -16 14 M15 -13 Q19 0 16 16", null, "#789a8a", 1.8);
+      face(c, -6, -6);
+      placed(c, 2, 12, .15 - .5*envelope(.29,.94,.13), () => {
+        path(c, "M-9 0 l4 -5 6 1 1 6 -6 3Z M2 1 l4 -2 4 1", glow > .1 ? "#9dea7d" : cream, ink, 1.4);
+      });
+      c.save();
+      c.globalAlpha = glow;
+      path(c, "M26 -23 l7 -6 M31 -7 l9 -2 M29 12 l7 3", null, "#599e69", 2);
+      path(c, "M23 -42 Q24 -35 31 -34 Q24 -33 23 -26 Q22 -33 15 -34 Q22 -35 23 -42Z", "#b6ed92", "#639969", 1.4);
+      c.restore();
+    });
   }
 
   // Program: two calcium-loaded calmodulin lobes embrace a target helix.
@@ -200,7 +223,7 @@
 
   const scenes=[
     ["about",kinase,"an adenylate kinase lid closing over its nucleotide pocket"],
-    ["speakers",receptor,"the intracellular end of helix six swinging out in the beta-2 adrenergic receptor"],
+    ["speakers",lightSwitchTalk,"Dronpa watching a talk, switching on under violet light, and glowing green under blue light"],
     ["program",calmodulin,"calcium-loaded calmodulin wrapping around a target peptide"],
     ["submissions",hairpin,"the free ends of an RNA hairpin unzipping and rezipping"],
     ["organizers",hemoglobin,"the relative rotation of two alpha-beta dimers in hemoglobin"],
@@ -230,9 +253,9 @@
     c.scale(2,2);
     c.lineCap="round";
     c.lineJoin="round";
-    animateConformation(button,description,t=>{
+    animateConformation(button,description,(t, phase)=>{
       c.clearRect(0,0,240,150);
-      paint(c,t);
+      paint(c,t,phase);
     });
   }
 })();

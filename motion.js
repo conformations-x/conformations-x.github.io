@@ -10,7 +10,8 @@ function animateConformation(button, describe, render, period = 6500) {
   function frame(now) {
     if (previous !== null) elapsed = (elapsed + now - previous) % period;
     previous = now;
-    render((1 - Math.cos(2 * Math.PI * elapsed / period)) / 2);
+    const phase = elapsed / period;
+    render((1 - Math.cos(2 * Math.PI * phase)) / 2, phase);
     frameId = requestAnimationFrame(frame);
   }
 
@@ -34,6 +35,6 @@ function animateConformation(button, describe, render, period = 6500) {
     visible = entry.isIntersecting;
     update();
   }).observe(button);
-  render(0);
+  render(0, 0);
   update();
 }
