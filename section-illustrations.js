@@ -190,7 +190,10 @@
   // the catalytic head still; its three beta sites release ATP in turn.
   // https://pdb101.rcsb.org/motm/72
   function atpSynthase(c, _t, phase) {
-    const angle = 2 * Math.PI * phase;
+    // Synthesis is counterclockwise looking from F1 toward the membrane.
+    // Canvas y increases downward, so the projected angle decreases.
+    // https://pmc.ncbi.nlm.nih.gov/articles/PMC3066536/
+    const angle = -2 * Math.PI * phase;
     for (let x = 18; x < 221; x += 9) {
       if (x > 78 && x < 150) continue;
       path(c, `M${x-1} 100 l2 8 m0 3 l-2 8`, null, "#d2bebb", 1.5);
@@ -211,8 +214,10 @@
       path(c, `M${x} ${100+offset} v15`, null, "#638b81", 2.2);
     }
     path(c, "M108 98 V53 H119 V98 Q114 102 108 98Z", gold);
-    const stripe = 114 + 3.4 * Math.sin(angle);
-    path(c, `M${stripe} 71 q-2 9 0 24`, null, "#ad7953", 2);
+    if (Math.sin(angle) >= 0) {
+      const stripe = 114 + 3.4 * Math.cos(angle);
+      path(c, `M${stripe} 71 q-2 9 0 24`, null, "#ad7953", 2);
+    }
     // The purple and peach lobes surround the rotating shaft.
     for (const [x,y,color] of [[98,38,lilac],[116,31,peach],[131,38,lilac],
                                 [134,50,peach],[114,56,lilac],[95,52,peach]]) {
